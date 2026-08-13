@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-50: #F9FAFB;
+  --color-charcoal-100: #F3F4F6;
+  --color-charcoal-200: #E5E7EB;
+  --color-charcoal-700: #374151;
+  --color-charcoal-800: #1F2937;
+  --color-charcoal-900: #111827;
+
+  --color-pastel-yellow: #FEF08A;
+  --color-pastel-yellow-light: #FEF9C3;
+  --color-pastel-pink: #FBCFE8;
+  --color-pastel-pink-light: #FCE7F3;
+  --color-pastel-lavender: #DDD6FE;
+  --color-pastel-lavender-light: #EDE9FE;
+  --color-pastel-mint: #A7F3D0;
+  --color-pastel-mint-light: #D1FAE5;
+  --color-pastel-sky: #BAE6FD;
+  --color-pastel-sky-light: #E0F2FE;
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  --shadow-soft-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.05), 0 10px 15px -5px rgba(0, 0, 0, 0.03);
+  --shadow-pastel: 0 8px 25px -4px rgba(254, 240, 138, 0.4);
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+}
+
+@layer base {
+  .dark {
+    /* Swap charcoal colors for dark mode */
+    --color-charcoal-50: #111827;
+    --color-charcoal-100: #1F2937;
+    --color-charcoal-200: #374151;
+    --color-charcoal-700: #E5E7EB;
+    --color-charcoal-800: #F3F4F6;
+    --color-charcoal-900: #F9FAFB;
+
+    /* Override standard tailwind colors used in the app */
+    --color-white: #1F2937;
+    --color-gray-50: #111827;
+    --color-gray-100: #374151;
+    --color-gray-200: #4B5563;
+    --color-gray-300: #6B7280;
+    --color-gray-400: #9CA3AF;
+    --color-gray-500: #D1D5DB;
+    --color-gray-600: #E5E7EB;
+    --color-gray-700: #F3F4F6;
+    --color-gray-800: #F9FAFB;
+    --color-gray-900: #ffffff;
+
+    /* Subdue pastel colors in dark mode for better contrast */
+    --color-pastel-yellow: #B45309;
+    --color-pastel-yellow-light: #78350F;
+    --color-pastel-pink: #BE185D;
+    --color-pastel-pink-light: #831843;
+    --color-pastel-lavender: #6D28D9;
+    --color-pastel-lavender-light: #4C1D95;
+    --color-pastel-mint: #047857;
+    --color-pastel-mint-light: #064E3B;
+    --color-pastel-sky: #0369A1;
+    --color-pastel-sky-light: #0C4A6E;
+
+    color-scheme: dark;
+  }
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #E5E7EB;
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #D1D5DB;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-toastIn {
+  animation: toastIn 0.2s ease-out forwards;
+}
